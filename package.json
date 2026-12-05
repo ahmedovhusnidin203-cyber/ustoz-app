@@ -1,0 +1,19 @@
+{
+  "name": "ustoz-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ustoz — sunʼiy intellekt davrida axloqiy fikrlash mashqlari",
+  "scripts": {
+    "build:fb": "esbuild src/fb.js --bundle --minify --format=iife --outfile=www/fb.js",
+    "build": "npm run build:fb"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11",
+    "firebase": "12.19.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11",
+    "esbuild": "0.25.12"
+  }
+}

@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ADMIN_EMAIL oʻrniga oʻz emailingizni yozing
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == "ADMIN_EMAIL";
+    }
+    match /results/{id} {
+      // Talaba faqat oʻz natijasini yozadi
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.pct is int
+                    && request.resource.data.pct >= 0 && request.resource.data.pct <= 100;
+      // Barcha natijalarni faqat admin oʻqiydi; talaba faqat oʻzinikini
+      allow read: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+  }
+}

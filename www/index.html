@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f4e8c">
+<title>Ustoz</title>
+<style>
+/* VOICE: sokin va qoʻllab-quvvatlovchi ustoz; IDEA: koshin naqshli mashq daftari
+   PICTURE: savol kartasining oʻzi; COLOUR: lojuvard koʻk, firuza, toza oq; TYPE: tizim shrifti (oflayn ishlashi uchun)
+   LAYOUT: bitta ustun, telefon uchun; katta tugmalar, bir ekranda bitta savol */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fb,#0c1424);--card:light-dark(#ffffff,#141f35);--ink:light-dark(#12203a,#e9eef8);--soft:light-dark(#5d6a84,#a3b1c8);--pri:light-dark(#1f4e8c,#8cb4f0);--on:light-dark(#ffffff,#0c1424);--acc:light-dark(#0f9a95,#4fd8cf);--warn:light-dark(#c2410c,#fb923c);--line:light-dark(#e1e7f0,#24324f);--tint:light-dark(#eaf1fb,#1a2945);--good:light-dark(#e6f7f5,#123a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar-top{background:var(--pri);color:var(--on);padding:calc(env(safe-area-inset-top) + 14px) 18px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.bar-top b{font-size:22px;letter-spacing:.2px}
+.bar-top .sp{flex:1}
+.bar-top button{background:transparent;border:0;color:inherit;font:inherit;min-height:40px;min-width:40px;border-radius:10px;padding:0 8px;cursor:pointer}
+.bar-top svg{display:block}
+.sync{font-size:13px;opacity:.85}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 6px 24px -16px light-dark(#1f4e8c66,#0009)}
+h1,h2,h3{margin:0 0 8px;line-height:1.15;text-wrap:balance}
+h1{font-size:28px}h2{font-size:22px}h3{font-size:18px}
+.muted{color:var(--soft);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--pri);color:var(--on);font:inherit;font-weight:700;cursor:pointer;padding:0 16px}
+.btn.sec{background:var(--tint);color:var(--pri)}
+.btn:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{width:100%;font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.theme{background:var(--card);border:0;border-radius:18px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 20px -16px light-dark(#1f4e8c66,#0009)}
+.theme b{font-size:16px;line-height:1.25}
+.mini{height:6px;border-radius:99px;background:var(--tint);overflow:hidden;margin-top:10px}
+.mini i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.row{display:flex;align-items:center;gap:12px}
+.list button{display:flex;width:100%;text-align:left;gap:12px;align-items:center;background:var(--card);border:0;border-radius:16px;padding:14px;margin-bottom:8px;font:inherit;color:inherit;cursor:pointer;min-height:64px}
+.list .n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--pri);font-weight:700;font-size:15px}
+.list .n.ok{background:var(--acc);color:var(--on)}
+.list .tx{flex:1}.list small{color:var(--soft);display:block;font-size:14px}
+.pct{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stats b.lv{font-size:16px;line-height:1.2;min-height:36px;display:grid;place-items:center;overflow-wrap:anywhere}
+.stats span{font-size:13px;color:var(--soft)}
+.link{background:none;border:0;color:var(--pri);font:inherit;font-weight:600;min-height:44px;cursor:pointer;padding:0 4px}
+</style>
+<header class="bar-top">
+  <button id="back" aria-label="Orqaga" style="display:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <b id="ttl">Ustoz</b><span class="sp"></span><span class="sync" id="sync"></span>
+</header>
+
+<style>
+.prog{display:flex;gap:4px;margin:2px 0 14px}.prog i{flex:1;height:6px;border-radius:99px;background:var(--line)}.prog i.on{background:var(--acc)}.prog i.cur{background:var(--pri)}
+.sit{background:var(--tint);border-radius:16px;padding:14px;margin-bottom:12px;font-size:16px}
+.sit summary{cursor:pointer;font-weight:600;color:var(--pri);min-height:32px}
+.qk{font-size:13px;font-weight:700;color:var(--acc);text-transform:none;margin-bottom:4px}
+.q{font-size:20px;font-weight:700;line-height:1.3;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;font:inherit;color:inherit;cursor:pointer;min-height:56px;line-height:1.35;transition:border-color .15s,background .15s}
+.opt:active{transform:scale(.99)}
+.opt.best{border-color:var(--acc);background:var(--good)}
+.opt.pick{border-color:var(--warn);background:light-dark(#fff4ed,#3a2414)}
+.opt.dim{opacity:.55}
+.why{border-left:4px solid var(--acc);background:var(--card);border-radius:12px;padding:12px 14px;margin:4px 0 14px;font-size:15px}
+.ring{display:grid;place-items:center;margin:6px auto 8px;width:160px;height:160px;position:relative}
+.ring svg{position:absolute;inset:0}
+.ring b{font-size:40px;font-variant-numeric:tabular-nums}
+.lvl{text-align:center;font-size:20px;font-weight:700;margin-bottom:4px}
+.cb{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.cb i{display:block;height:12px;border-radius:99px;background:var(--tint);overflow:hidden}
+.cb i b{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .7s}
+.cb span:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.tip{background:var(--tint);border-radius:14px;padding:12px 14px;margin:8px 0;font-size:16px}
+.tip b{color:var(--pri)}
+</style>
+<main id="app" aria-live="polite"></main>
+
+<style>
+.adm table{width:100%;border-collapse:collapse;font-size:14px}
+.adm th,.adm td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.adm td.r,.adm th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.err{color:var(--warn);font-size:15px;margin:6px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+</style>
+<script src="config.js"></script>
+<script src="questions.js"></script>
+<script src="fb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
